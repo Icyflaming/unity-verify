@@ -13,13 +13,15 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from lib.report import Report
-from checkers import meta, png, scene, transform
+from checkers import meta, png, scene, transform, integrity, fields
 
 CHECKERS = {
     "meta": meta.check,
     "png": png.check,
     "scene": scene.check,
     "transform": transform.check,
+    "integrity": integrity.check,
+    "fields": fields.check,
 }
 
 
