@@ -2,6 +2,8 @@
 
 Static verification checks for Unity / Tuanjie projects.
 
+**Discussion & questions: [GitHub Discussions](https://github.com/Icyflaming/unity-verify/discussions)** · [贡献指南](CONTRIBUTING.md)
+
 Catches the class of failure that compiles clean, imports clean, and only shows up as a wrong picture on screen.
 
 Zero dependencies. Python 3.7+. Does **not** need the Unity editor open. Drops straight into CI.
