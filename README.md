@@ -34,6 +34,8 @@ Exit codes: `0` pass, `1` failure, `2` usage error.
 | `png` | fail | IDAT inflates to exactly `h*(w*channels+1)` | truncated texture imports fine, renders as a white quad |
 | `scene` | warn | scene/prefab guids resolve to a project or package asset; `SpriteRenderer.m_Sprite` is not null | dangling ref → null → fallback branch → white block |
 | `transform` | warn | a class owning a `Rigidbody` does not write its own root `transform.local*` | animation fights physics; the body snaps to the origin or the collider deforms |
+| `integrity` | fail | every asset and folder has a matching `.meta`, and no orphan `.meta` | a deleted `.meta` is rebuilt with a new guid; every reference silently breaks |
+| `fields` | warn | `Set*("fieldName")` in scene-builder code names a field that exists anywhere in the project | renaming the field makes the reflected assignment a no-op; the scene keeps default values |
 
 `warn` does not affect the exit code. Assigning serialized fields at runtime, and animating a child node, are both legitimate patterns — static analysis can flag them but cannot judge them. Only `meta` and `png` are deterministic errors and fail the build.
 
