@@ -5,6 +5,8 @@
     "meta": true,
     "png": true,
     "scene": true,
-    "transform": true
+    "transform": true,
+    "integrity": true,
+    "fields": true
   }
 }
