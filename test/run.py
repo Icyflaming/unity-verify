@@ -67,6 +67,17 @@ def build_fixture():
     with open(os.path.join(assets, "Truncated.png"), "wb") as f:
         f.write(make_png(8, 8, shrink=True))
 
+    # scene-builder code that sets a field which exists nowhere
+    with open(os.path.join(assets, "Setup.cs"), "w", encoding="utf-8") as f:
+        f.write(
+            "class Setup : MonoBehaviour {\n"
+            "  void Build() {\n"
+            "    var so = new SerializedObject(this);\n"
+            '    so.SetFloat("nopeField", 1f);\n'
+            "  }\n"
+            "}\n"
+        )
+
     # scene with a dangling guid and a null SpriteRenderer sprite
     with open(os.path.join(assets, "Broken.unity"), "w", encoding="utf-8") as f:
         f.write(
@@ -129,6 +140,16 @@ def main():
     if "Rigidbody" not in out:
         failures.append("transform: 没有报出根 Transform 写入")
 
+    code, out = run("integrity")
+    if code != 1:
+        failures.append("integrity: exit %d, expected 1" % code)
+    if "缺少 .meta" not in out:
+        failures.append("integrity: 没有报出缺 .meta")
+
+    code, out = run("fields")
+    if "nopeField" not in out:
+        failures.append("fields: 没有报出悬空字段名")
+
     # the healthy fixture must pass, otherwise the negative test proves nothing
     code, out = run("meta")
     if "Good.cs.meta" in out and "全部通过" in out:
@@ -141,7 +162,7 @@ def main():
         for f in failures:
             print("  - " + f)
         return 1
-    print("PASS: 四个检查器都能对坏输入报红/告警，且不误报健康输入")
+    print("PASS: 六个检查器都能对坏输入报红/告警，且不误报健康输入")
     return 0
 
 
