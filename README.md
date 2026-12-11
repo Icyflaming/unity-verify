@@ -16,6 +16,12 @@ AI-assisted development in Unity fails in silence. Syntax errors are loud; these
 
 None of these are visible in a C# code review. This tool finds them before you push.
 
+## Real-world result
+
+Run on a real 2D roguelike project, the `scene` checker found **53 dangling references** — fields pointing at guids that no longer exist. None of them had ever produced an error: the code had fallback branches and procedurally generated its art at runtime, so the picture looked fine.
+
+That is the kind of failure this tool exists for.
+
 ## Usage
 
 ```bash
@@ -68,6 +74,19 @@ Optional `unity-verify.json` in the project root:
     python-version: '3.9'
 - run: python test/run.py
 ```
+
+## Relationship to unity-bridge
+
+The two are complementary, not competing:
+
+| | unity-verify | [unity-bridge](https://github.com/Icyflaming/unity-bridge) |
+|---|---|---|
+| Editor required | no | yes, it must be running |
+| When | pre-commit / CI | during a session, interactive |
+| Reads | assets and code on disk | live editor state |
+| Output | exit code + report | JSON replies + files on disk |
+
+`unity-verify` blocks bad commits in CI; `unity-bridge` lets tooling see what the running editor is doing.
 
 ## License
 
